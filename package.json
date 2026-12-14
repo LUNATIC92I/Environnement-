@@ -1,0 +1,44 @@
+{
+  "name": "portail-mepdd-tchad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portail institutionnel du Ministère de l'Environnement, de la Pêche et du Développement Durable de la République du Tchad",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx --env-file=.env scripts/migrate.ts",
+    "db:seed": "tsx --env-file=.env scripts/seed.ts",
+    "db:reset": "tsx --env-file=.env scripts/migrate.ts --reset && tsx --env-file=.env scripts/seed.ts",
+    "images:build": "node scripts/optimize-images.mjs",
+    "db:setup": "npm run db:migrate && npm run db:seed"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "framer-motion": "^15.0.2",
+    "jose": "^6.3.1",
+    "next": "^15.5.29",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
+  }
+}
